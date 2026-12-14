@@ -1,4 +1,3 @@
-import { HttpClient } from '@angular/common/http';
 import { Component } from '@angular/core';
 import { HttpServiceService } from '../services/http-service.service';
 
@@ -9,20 +8,23 @@ import { HttpServiceService } from '../services/http-service.service';
   styleUrl: './login-page.component.css'
 })
 export class LoginPageComponent {
-  constructor(private httpClient: HttpServiceService){
+  constructor(private readonly httpClient: HttpServiceService){
 
   }
+  username: string = '';
+  password: string = '';
+  loginData: any = {}; 
     login(){
-      this.httpClient.httpPost({},"https://localhost:7202/api/login/login").subscribe(
+      this.httpClient.httpPost({username: this.username, password: this.password},"https://localhost:7202/api/login/login").subscribe(
         (resp :any) =>{
           if(resp){
-          localStorage.setItem("jwtToken",resp.data);
+          sessionStorage.setItem("jwtToken",resp.data);
           }
         }
       );
     }
     createUser(){
-      this.httpClient.httpPost({},"https://localhost:7202/api/login/createUser").subscribe(
+      this.httpClient.httpPost({username: this.username, password: this.password},"https://localhost:7202/api/login/createUser").subscribe(
         (resp :any) =>{
           if(resp){
             console.log(resp.data);

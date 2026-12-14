@@ -10,7 +10,7 @@ export class HttpServiceService {
   constructor(private http:HttpClient) { }
 
   dummyObj:any = {
-  "name": "Harsha",
+  "userName": "Harsha",
   "email": "Harsha1235@gmail.com",
   "password": "Harsha@81109181",
   "phoneNumber": "9809809809"
