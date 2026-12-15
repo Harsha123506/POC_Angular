@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { HttpServiceService } from '../services/http-service.service';
+import { HttpServiceService } from '../../../../core/services/http-service.service';
 
 @Component({
   selector: 'app-login-page',
