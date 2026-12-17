@@ -1,13 +1,88 @@
-<div class="login-container">
-    <div class="login-User">
-        <label for="username">Username</label>
-        <input type="text" placeholder="Username" id="username" name ="Username" >
-    </div>
-    <div class="login-Password">
-        <label for="password">Password</label>
-        <input type="password" placeholder="Password" id="password" name ="Password">
-    </div>
-</div>
+
+<div class="page">
+  <mat-card class="login-card">
+   
+     
+    <mat-card-content>
+
+      <div class="login-header">
+             @if(mode() ==='login'){
+        <h2>Welcome back</h2>
+        <p class="sub">Log in to your trading account.</p>
+             }
+      </div>
+          @if (errorMessage()) {
+          <p class="alert error" role="alert">{{ errorMessage() }}</p>
+        }
+        @if (successMessage()) {
+          <p class="alert success" role="status">{{ successMessage() }}</p>
+        }
+         @if(mode() ==='login'){
+      <form [formGroup]="loginForm" (ngSubmit)="login()" novalidate>
+        <mat-form-field appearance="outline" class="full">
+          <mat-label>Username</mat-label>
+          <input matInput
+                 formControlName="userName"
+                 autocomplete="username"
+                 placeholder="e.g. AB1234">
+
+          @if (loginForm.controls.userName.hasError('required')) {
+            <mat-error>Username is required.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full">
+          <mat-label>Password</mat-label>
+          <input matInput
+                 formControlName="password"
+                 autocomplete="current-password"
+                 [type]="hidePassword() ? 'password' : 'text'"
+                 placeholder="Enter your password">
+          <button mat-icon-button matSuffix type="button"
+                  (click)="togglePassword($event)"
+                  [attr.aria-label]="hidePassword() ? 'Show password' : 'Hide password'">
+            <mat-icon>{{ hidePassword() ? 'visibility' : 'visibility_off' }}</mat-icon>
+          </button>
+
+          @if (loginForm.controls.password.hasError('required')) {
+            <mat-error>Password is required.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-checkbox formControlName="trustDevice" class="trust-checkbox">
+          Trust this device for 30 days
+        </mat-checkbox>
+
+        <button mat-flat-button
+                type="submit"
+                class="login-button"
+                [disabled]="loading()">
+          @if (loading()) { <mat-spinner diameter="20"></mat-spinner> } @else { Log in }
+        </button>
+
+      </form>
+
+      <p class="switch">
+        New to Apex Markets?
+        <a href="#" (click)="$event.preventDefault(); switchMode('register')">
+          Open an account
+        </a>
+      </p>
+    }
+ @else{
+      <div>register-page</div>
+      <button (click)="$event.preventDefault(); switchMode('login')">back to login</button>
+    }
+
+
+      <p class="disclaimer">
+        Trading in securities involves market risk.
+        Read all related documents carefully before investing.
+      </p>
+
+    </mat-card-content>
     
-<button type="submit" (click) = "login()">submit</button>
-<button type="submit" (click) = "createUser()">create</button>
+ 
+   
+ </mat-card>
+</div>
