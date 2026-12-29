@@ -2,9 +2,9 @@
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../../../core/services/auth.service';
 import { CommonModule } from '@angular/common';
-import { MaterialModule } from '../../../../shared/material/material.module';
+import { MaterialModule } from '../../../../Shared/material/material.module';
 
-type Mode = 'login' | 'register';
+type Mode = 'login' | 'register' | 'master';
 
 @Component({
   selector: 'app-login-page',
@@ -25,6 +25,7 @@ export class LoginPageComponent {
   readonly loading = signal(false);
   readonly errorMessage = signal('');
   readonly successMessage = signal('');
+  readonly showLogin = signal(false);
 
   readonly loginForm = this.fb.nonNullable.group({
     userName: ['', Validators.required],
@@ -45,7 +46,15 @@ export class LoginPageComponent {
   }
 
   switchMode(mode: Mode): void {
-    this.mode.set(mode);
+    switch (mode) {
+      case 'master':
+        this.showLogin.update(show => !show);
+        break;
+      case 'register':
+      case 'login':
+        this.mode.set(mode);
+        break;
+    }
     this.errorMessage.set('');
     this.successMessage.set('');
   }

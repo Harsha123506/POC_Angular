@@ -1,0 +1,9 @@
+.master-page-container{
+    min-height: 100vh;
+    background-color: black;
+    width: 100%;
+}
+
+.loginPageMain{
+    position: fixed;;
+}

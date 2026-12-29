@@ -1,21 +1,26 @@
 
-.page {
-  display: flex;
+.page .login-main {
+  position:fixed;
+  width: 100%;
   min-height: 100vh;
-  align-items: center;
-  justify-content: center;
-  background-color: #f5f7fb;
-  padding: 20px;
+  background-color: transparent;
+  top: 0%;
+  left: 0%;
 }
 
 .login-card {
-  width: 100%;
-  max-width: 420px;
+  width: min(420px, calc(100vw - 40px));
+  box-sizing: border-box;
   padding: 20px;
   border-radius: 12px;
   background-color: white;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  position: fixed;
+  top: 50%;
+  left: 80%;
+  transform: translate(-50%, -50%);
 }
+
 
 .login-header {
   margin-bottom: 24px;
@@ -83,3 +88,26 @@
   color: grey;
   text-align: center;
 }
+
+.back-icon{
+  position: fixed;
+  padding: 1%;
+  border-top-left-radius: 50%;
+  border-bottom-left-radius: 50%;
+  background-color: rgb(187, 182, 182);
+  top: 20%;
+  right: 0%;
+  cursor: pointer;
+}
+
+.cancel-icon{
+  top: 5%;
+  right: 3%;
+  position: fixed;
+  cursor: pointer;
+}
+
+.disableDisplay{
+  display: none;
+}
+

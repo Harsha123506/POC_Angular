@@ -1,10 +1,10 @@
 
 <div class="page">
-  <mat-card class="login-card">
+  <mat-card class="login-main">
    
      
-    <mat-card-content>
-
+    <mat-card-content class="login-card" [ngClass]="showLogin() ? '' : 'disableDisplay'">
+      <mat-icon class="cancel-icon" color="black" (click)="$event.preventDefault(); switchMode('master')">cancel</mat-icon>
       <div class="login-header">
              @if(mode() ==='login'){
         <h2>Welcome back</h2>
@@ -83,6 +83,7 @@
     </mat-card-content>
     
  
-   
+    <mat-icon class="back-icon" color="black" [ngClass]="!showLogin() ? '' : 'disableDisplay'" (click)="$event.preventDefault(); switchMode('master')">arrow_back</mat-icon>
  </mat-card>
+
 </div>

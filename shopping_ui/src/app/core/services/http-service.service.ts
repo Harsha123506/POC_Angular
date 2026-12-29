@@ -16,11 +16,6 @@ export class HttpServiceService {
   "phoneNumber": "9809809809"
 }
 
-  
-  // {
-  //   userName : 'Deepika',
-  //   password : 'SnapQueen@1234'
-  // }
 
   httpPost(obj:any,url:any){
     return this.http.post(url,this.dummyObj).pipe(

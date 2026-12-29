@@ -1,10 +1,9 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { LoginPageComponent } from './features/master-page/components/login-page/login-page.component';
+import { MasterPageComponent } from './features/master-page/components/master-page/master-page.component';
 
 @Component({
   selector: 'app-root',
-  imports: [LoginPageComponent],
+  imports: [MasterPageComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
